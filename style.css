@@ -1,0 +1,160 @@
+body {
+    font-family: 'Inter', sans-serif;
+    overflow: hidden; /* Hide default scrollbar to enable custom scrolling */
+}
+
+/* Base styles for full-page sections */
+.section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 1s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+/* Make sure all sections are initially positioned on the page */
+.section#home { transform: translateY(0); }
+.section#about { transform: translateY(100vh); }
+.section#projects { transform: translateY(200vh); }
+.section#skills { transform: translateY(300vh); }
+.section#contact { transform: translateY(400vh); }
+
+/* Animations for new sections coming into view */
+.animated-element {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+/* The active section is the one currently in view */
+.section.active .animated-element {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.section#home { background-color: #1a202c; z-index: 10; }
+.section#about { background-color: #2d3748; z-index: 9; }
+.section#projects { background-color: #1a202c; z-index: 8; }
+.section#skills { background-color: #2d3748; z-index: 7; }
+.section#contact { background-color: #1a202c; z-index: 6; }
+
+/* Custom navigation dot styles */
+.nav-dot {
+    display: block;
+    width: 12px;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.nav-dot.active {
+    background-color: #9f7aea; /* A vibrant purple */
+    transform: scale(1.2);
+}
+
+/* Project card styles */
+.project-card {
+    background-color: #2d3748;
+    border-radius: 1rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.project-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.project-link {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px; /* rounded-full */
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+}
+.project-link:first-of-type {
+    background-color: #9f7aea;
+    color: white;
+}
+.project-link:first-of-type:hover {
+    background-color: #805ad5;
+}
+.project-link:last-of-type {
+    border: 1px solid #9f7aea;
+    color: #9f7aea;
+}
+.project-link:last-of-type:hover {
+    background-color: #9f7aea;
+    color: white;
+}
+
+/* Skill tags */
+.skill-tag {
+    background-color: rgba(159, 122, 234, 0.2);
+    color: #9f7aea;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: transform 0.2s ease-in-out;
+}
+.skill-tag:hover {
+    transform: scale(1.1);
+}
+
+/* Contact link and social icons */
+.contact-link {
+    font-size: 1.25rem;
+    font-weight: 600;
+    border-bottom: 2px solid #9f7aea;
+    transition: color 0.3s ease-in-out;
+}
+.contact-link:hover {
+    color: #9f7aea;
+}
+.social-icon {
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+.social-icon:hover {
+    color: #9f7aea;
+    transform: translateY(-5px) scale(1.1);
+}
+
+/* Mobile menu */
+#mobile-menu {
+    transition: transform 0.5s ease-in-out;
+    transform: translateX(100%);
+    display: flex; /* Ensure it's a flex container for centering */
+}
+#mobile-menu.open {
+    transform: translateX(0);
+}
+#mobile-menu:not(.open) {
+    display: none; /* Hide when not open to prevent interaction */
+}
+
+.mobile-nav-link {
+    position: relative;
+    padding: 1rem 0;
+}
+.mobile-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 4px;
+    background-color: #9f7aea;
+    transition: all 0.3s ease-in-out;
+    transform: translateX(-50%);
+}
+.mobile-nav-link:hover::after {
+    width: 100%;
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fennimore Urbe - Interactive Portfolio</title>
+    <!-- Use a modern font like Inter from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS from CDN for a modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Link to the external stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-gray-100 overflow-hidden">
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 p-6 flex justify-between items-center bg-transparent">
+        <a href="#home" class="text-3xl font-bold tracking-wider uppercase text-purple-400">FU</a>
+        <nav class="hidden md:flex space-x-6 text-sm font-medium">
+            <a href="#home" class="nav-link active">HOME</a>
+            <a href="#about" class="nav-link">ABOUT</a>
+            <a href="#projects" class="nav-link">PROJECTS</a>
+            <a href="#skills" class="nav-link">SKILLS</a>
+            <a href="#contact" class="nav-link">CONTACT</a>
+        </nav>
+        <button id="mobile-menu-button" aria-label="Menu" class="md:hidden text-white hover:text-purple-400 transition-colors duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-gray-900 z-40 hidden flex-col items-center justify-center space-y-8">
+        <a href="#home" class="mobile-nav-link text-4xl font-bold text-white hover:text-purple-400 transition-colors">HOME</a>
+        <a href="#about" class="mobile-nav-link text-4xl font-bold text-white hover:text-purple-400 transition-colors">ABOUT</a>
+        <a href="#projects" class="mobile-nav-link text-4xl font-bold text-white hover:text-purple-400 transition-colors">PROJECTS</a>
+        <a href="#skills" class="mobile-nav-link text-4xl font-bold text-white hover:text-purple-400 transition-colors">SKILLS</a>
+        <a href="#contact" class="mobile-nav-link text-4xl font-bold text-white hover:text-purple-400 transition-colors">CONTACT</a>
+    </div>
+
+    <!-- Main Content Sections -->
+    <main id="main-container" class="relative w-full h-full">
+        <!-- Home Section -->
+        <section id="home" class="section active flex flex-col items-center justify-center">
+            <div class="text-center p-8 animated-element">
+                <p class="text-2xl md:text-3xl font-light mb-4 text-purple-300">Hi, I'm</p>
+                <h1 class="text-6xl md:text-8xl font-extrabold tracking-tight text-white mb-6">Fennimore Urbe</h1>
+                <p class="text-xl md:text-2xl font-light text-gray-300 max-w-3xl mx-auto">
+                    A full-stack web developer from Baguio City with a passion for creating responsive and dynamic web applications.
+                </p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section flex flex-col items-center justify-center p-8">
+            <div class="max-w-4xl text-center animated-element">
+                <h2 class="text-5xl font-bold mb-6 text-purple-400">About Me</h2>
+                <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                    I'm a full-stack web developer with a strong foundation in both front-end and back-end technologies. My journey began at Zuitt Web Developer Program, where I honed my skills in the MERN stack. I've since applied my knowledge to develop and maintain internal systems, manage websites, and contribute to various capstone projects. My experience as a fraud analyst has equipped me with strong problem-solving and analytical skills, which I bring to every development challenge.
+                </p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section p-8">
+            <h2 class="text-5xl font-bold text-center mb-12 text-purple-400 animated-element">My Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Project Card 1: Front-end Capstone -->
+                <div class="project-card animated-element">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-2">Front-end Capstone</h3>
+                        <p class="text-md text-gray-400 mb-4">A static, responsive website using HTML5, CSS3, Bootstrap, and Git for version control.</p>
+                        <div class="flex space-x-4">
+                            <a href="https://fenurbe.github.io/webportfolio" target="_blank" class="project-link">Live Demo</a>
+                            <a href="https://github.com/fenurbe" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 2: Back-end Capstone -->
+                <div class="project-card animated-element">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-2">Back-end Capstone</h3>
+                        <p class="text-md text-gray-400 mb-4">Created an API to add, delete, and edit product information for an e-commerce web app.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="project-link">Live Demo</a>
+                            <a href="https://github.com/fenurbe" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Card 3: Full-Stack Capstone -->
+                <div class="project-card animated-element">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-2">Full-Stack Capstone</h3>
+                        <p class="text-md text-gray-400 mb-4">A React-based web app with API integration and responsive design.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="project-link">Live Demo</a>
+                            <a href="https://github.com/fenurbe" target="_blank" class="project-link">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section p-8">
+            <h2 class="text-5xl font-bold text-center mb-12 text-purple-400 animated-element">Skills Summary</h2>
+            <div class="flex flex-wrap justify-center max-w-4xl mx-auto gap-4">
+                <span class="skill-tag animated-element">HTML5</span>
+                <span class="skill-tag animated-element">CSS3</span>
+                <span class="skill-tag animated-element">JavaScript</span>
+                <span class="skill-tag animated-element">Node.js</span>
+                <span class="skill-tag animated-element">Express.js</span>
+                <span class="skill-tag animated-element">MongoDB</span>
+                <span class="skill-tag animated-element">React.js</span>
+                <span class="skill-tag animated-element">REST API</span>
+                <span class="skill-tag animated-element">Tailwind CSS</span>
+                <span class="skill-tag animated-element">Bootstrap</span>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section flex flex-col items-center justify-center p-8">
+            <div class="max-w-xl text-center animated-element">
+                <h2 class="text-5xl font-bold mb-6 text-purple-400">Let's Connect</h2>
+                <p class="text-lg md:text-xl text-gray-300 leading-relaxed mb-8">
+                    I'm currently seeking new opportunities as a web developer. Please feel free to reach out to me via email or connect with me on social media.
+                </p>
+                <a href="mailto:fen.urbe@gmail.com" class="contact-link mb-6">fen.urbe@gmail.com</a>
+                <div class="flex justify-center space-x-6 mt-4">
+                    <a href="https://github.com/fenurbe" target="_blank" aria-label="GitHub" class="social-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.465-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.046.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.8.576 4.765-1.589 8.197-6.095 8.197-11.389 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/fennurbe" target="_blank" aria-label="LinkedIn" class="social-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15h-2.5v-6h2.5v6zm-1.25-6.7c-.828 0-1.5-.672-1.5-1.5s.672-1.5 1.5-1.5 1.5.672 1.5 1.5-.672 1.5-1.5 1.5zm6.25 6.7h-2.5v-3.6c0-1.812-.8-2.225-1.8-2.225-.975 0-1.2.65-1.2 1.225v4.6h-2.5c.01-.2 0-6 0-6h2.5v.987s.35-.95 2.25-.95c2.75 0 3.25 1.763 3.25 4.563v1.363z"/></svg>
+                    </a>
+                    <a href="https://fenurbe.github.io/webportfolio" target="_blank" aria-label="Portfolio" class="social-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="currentColor" viewBox="0 0 24 24"><path d="M22 2v20h-20v-20h20zm-2 2h-16v16h16v-16zm-5 13h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2v-2h2v2zm-4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2v-2h2v2z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Navigation Dots -->
+    <div class="fixed right-6 top-1/2 -translate-y-1/2 hidden md:block">
+        <a href="#home" class="nav-dot active" data-nav-target="home"></a>
+        <a href="#about" class="nav-dot" data-nav-target="about"></a>
+        <a href="#projects" class="nav-dot" data-nav-target="projects"></a>
+        <a href="#skills" class="nav-dot" data-nav-target="skills"></a>
+        <a href="#contact" class="nav-dot" data-nav-target="contact"></a>
+    </div>
+
+    <!-- Link to the external JavaScript file -->
+    <script src="main.js"></script>
+</body>
+</html>
